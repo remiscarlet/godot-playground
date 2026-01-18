@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://d4nwyvk7bq4om"]
+
+[ext_resource type="Texture2D" uid="uid://ex0ckvgcf0a" path="res://icon.svg" id="1_hr3hk"]
+[ext_resource type="Script" uid="uid://c60oyu1pgnfl5" path="res://actor.gd" id="1_oka2p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oka2p"]
+size = Vector2(12, 12)
+
+[node name="Actor1" type="CharacterBody2D"]
+script = ExtResource("1_oka2p")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_hr3hk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_oka2p")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_enabled = true

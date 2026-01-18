@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=4 uid="uid://b33xgwa51a6by"]
+
+[ext_resource type="PackedScene" uid="uid://d4nwyvk7bq4om" path="res://actor.tscn" id="1_pq8q7"]
+[ext_resource type="TileSet" uid="uid://dpx04k135ejrb" path="res://tileset.tres" id="1_pyidc"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_pyidc"]
+vertices = PackedVector2Array(276, 84, -40, 84, -40, -40, 276, -40)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-91, -73, 299, -69, 312, 110, -78, 120)])
+source_geometry_mode = 2
+
+[node name="Root" type="Node2D"]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="World" groups=["navigation_polygon_source_geometry_group"]]
+tile_map_data = PackedByteArray("AAAAAAAAAAAIAAAAAAAAAAEAAAAIAAEAAAAAAAIAAAAIAAMAAAABAAIAAAAJAAMAAAACAAIAAAAJAAMAAAACAAEAAAAJAAIAAAADAAEAAAAJAAIAAAADAAAAAAAKAAAAAAACAAAAAAAKAAAAAAABAAAAAAAKAAAAAAABAAEAAAAJAAIAAAADAAIAAAAJAAMAAAAEAAAAAAAKAAAAAAAEAAEAAAAJAAIAAAAEAAIAAAAJAAMAAAAFAAEAAAAJAAIAAAAFAAAAAAAKAAAAAAAFAAIAAAAJAAMAAAAGAAIAAAALAAMAAAAGAAEAAAALAAIAAAAGAAAAAAALAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAP//AQAAAAAAAAAGAP//AQAAAAAAAAAFAP//AQAAAAAAAAAEAP//AQAAAAAAAAADAP//AQAAAAAAAAACAP//AQAAAAAAAAABAP//AQAAAAAAAAAAAP//AQAAAAAAAAD/////AQAAAAAAAAA=")
+tile_set = ExtResource("1_pyidc")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="World"]
+position = Vector2(50, 50)
+navigation_polygon = SubResource("NavigationPolygon_pyidc")
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="Actor1" parent="Actors" node_paths=PackedStringArray("desired_marker", "target_marker") instance=ExtResource("1_pq8q7")]
+position = Vector2(307, 75)
+desired_marker = NodePath("../../Point1")
+target_marker = NodePath("../../Point2")
+debug_print = true
+
+[node name="Actor2" parent="Actors" node_paths=PackedStringArray("desired_marker", "target_marker") instance=ExtResource("1_pq8q7")]
+desired_marker = NodePath("../../Point2")
+target_marker = NodePath("../../Point1")
+debug_print = true
+
+[node name="Point1" type="Marker2D" parent="."]
+position = Vector2(307, 73)
+
+[node name="Point2" type="Marker2D" parent="."]
+position = Vector2(28, 75)
+
+[editable path="Actors/Actor1"]
